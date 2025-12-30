@@ -1,0 +1,36 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+		<PackAsTool>true</PackAsTool>
+		<ToolCommandName>gitignore</ToolCommandName>
+
+		<PackageId>GitIgnore.Cli</PackageId>
+		<Version>0.1.0</Version>
+		<Authors>Anthony Scott</Authors>
+		<Description>Interactive .gitignore generator CLI built with Spectre.Console</Description>
+		<PackageTags>git gitignore cli spectre</PackageTags>
+		<RepositoryUrl>https://github.com/yourname/gitignore-cli</RepositoryUrl>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Folder Include="Templates\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.1" />
+    <PackageReference Include="Spectre.Console" Version="0.54.1-alpha.0.10" />
+    <PackageReference Include="Spectre.Console.Cli" Version="1.0.0-alpha.0.12" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="Templates\**\*.*">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+			<Pack>true</Pack>
+    </None>
+  </ItemGroup>
+
+</Project>

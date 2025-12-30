@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "GitIgnore.Cli": {
+      "commandName": "Project",
+      "commandLineArgs": "gen"
+    }
+  }
+}

@@ -1,0 +1,41 @@
+﻿using Microsoft.Extensions.DependencyInjection;
+using Spectre.Console.Cli;
+using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace GitIgnore.Cli
+{
+    public sealed class TypeRegistrar : ITypeRegistrar
+    {
+        
+        private readonly IServiceCollection _services;
+
+        public TypeRegistrar(IServiceCollection services)
+        {
+            _services = services;
+        }
+        public void Register(Type service, Type implementation)
+            => _services.AddSingleton(service, implementation);
+
+        public void RegisterInstance(Type service, object implementation)
+            => _services.AddSingleton(service, implementation);
+
+        public void RegisterLazy(Type service, Func<object> factory)
+            => _services.AddSingleton(service, _ => factory());
+
+        public ITypeResolver Build()
+            => new TypeResolver(_services.BuildServiceProvider());
+    }
+
+    public sealed class TypeResolver : ITypeResolver
+    {
+        private readonly ServiceProvider _serviceProvider;
+
+        public TypeResolver(ServiceProvider serviceProvider)
+        {
+            _serviceProvider = serviceProvider;
+        }
+        public object? Resolve(Type? type) => type == null ? null : _serviceProvider.GetService(type);
+    }
+}
