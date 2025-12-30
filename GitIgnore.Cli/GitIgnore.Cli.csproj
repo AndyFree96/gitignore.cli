@@ -13,7 +13,7 @@
 		<Authors>Anthony Scott</Authors>
 		<Description>Interactive .gitignore generator CLI built with Spectre.Console</Description>
 		<PackageTags>git gitignore cli spectre</PackageTags>
-		<RepositoryUrl>https://github.com/yourname/gitignore-cli</RepositoryUrl>
+		<RepositoryUrl>https://github.com/AndyFree96/gitignore.cli</RepositoryUrl>
   </PropertyGroup>
 
   <ItemGroup>
