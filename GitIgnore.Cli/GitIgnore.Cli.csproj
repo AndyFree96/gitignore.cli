@@ -9,11 +9,12 @@
 		<ToolCommandName>gitignore</ToolCommandName>
 
 		<PackageId>GitIgnore.Cli</PackageId>
-		<Version>0.1.0</Version>
+		<Version>0.1.1</Version>
 		<Authors>Anthony Scott</Authors>
 		<Description>Interactive .gitignore generator CLI built with Spectre.Console</Description>
 		<PackageTags>git gitignore cli spectre</PackageTags>
 		<RepositoryUrl>https://github.com/AndyFree96/gitignore.cli</RepositoryUrl>
+		<PackageLicenseExpression>MIT</PackageLicenseExpression>
   </PropertyGroup>
 
   <ItemGroup>
